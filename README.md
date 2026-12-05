@@ -4,6 +4,8 @@ Chat with your GitHub repositories. RepoChat indexes source code, retrieves
 relevant code chunks for each question, and streams answers with links back to
 the source files.
 
+**Frontend:** [https://repochat-web-tztx.onrender.com](https://repochat-web-tztx.onrender.com)
+
 ![RepoChat indexing and chat workflow](docs/images/pic1.jpeg)
 
 ## What it does

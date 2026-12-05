@@ -94,10 +94,10 @@ before this check was added will be fully indexed once to record their SHA.
    For an existing Render service, update `OPENROUTER_BASE_URL` in the
    service's environment settings and redeploy the API.
 4. Set the GitHub OAuth App's homepage URL to
-   `https://repochat-web-d2uw.onrender.com` and callback URL to:
+   `https://repochat-web-tztx.onrender.com` and callback URL to:
 
    ```text
-   https://repochat-web-d2uw.onrender.com/login/oauth2/code/github
+   https://repochat-web-tztx.onrender.com/login/oauth2/code/github
    ```
 
    If Render assigns a different service URL, update `FRONTEND_URL`,

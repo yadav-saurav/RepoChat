@@ -1,0 +1,6 @@
+.env
+.env.*
+!.env.example
+.jdk25/
+hs_err_pid*.log
+.tsupgrader/

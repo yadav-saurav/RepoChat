@@ -1,0 +1,60 @@
+services:
+  - type: web
+    name: repochat-api
+    runtime: docker
+    region: singapore
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    envVars:
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: CHAT_PROVIDER
+        value: openai
+      - key: EMBEDDING_PROVIDER
+        value: cloudflare
+      - key: OPENROUTER_BASE_URL
+        value: https://openrouter.ai/api/v1
+      - key: OPENROUTER_CHAT_MODEL
+        value: particle-ai/particle-1:free
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: CLOUDFLARE_ACCOUNT_ID
+        sync: false
+      - key: CLOUDFLARE_API_TOKEN
+        sync: false
+      - key: CLOUDFLARE_EMBEDDING_MODEL
+        value: "@cf/baai/bge-base-en-v1.5"
+      - key: PGVECTOR_TABLE_NAME
+        value: vector_store_repochat
+      - key: FRONTEND_URL
+        value: https://repochat-web-d2uw.onrender.com
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://repochat-web-d2uw.onrender.com
+      - key: GITHUB_REDIRECT_URI
+        value: https://repochat-web-d2uw.onrender.com/login/oauth2/code/github
+      - key: GITHUB_CLIENT_ID
+        sync: false
+      - key: GITHUB_CLIENT_SECRET
+        sync: false
+      - key: TOKEN_ENCRYPTOR_PASSWORD
+        generateValue: true
+      - key: TOKEN_ENCRYPTOR_SALT
+        sync: false
+      - key: JAVA_TOOL_OPTIONS
+        value: "-XX:+UseSerialGC -XX:MaxRAMPercentage=55 -XX:InitialRAMPercentage=10"
+
+  - type: web
+    name: repochat-web
+    runtime: docker
+    region: singapore
+    plan: free
+    dockerfilePath: ./client/Dockerfile
+    dockerContext: ./client
+    envVars:
+      - key: BACKEND_URL
+        value: https://repochat-api-d2uw.onrender.com
